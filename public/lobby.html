@@ -1111,9 +1111,9 @@
         top: calc(76px + env(safe-area-inset-top));
         left: 0;
         right: auto;
-        bottom: 0;
-        width: min(84vw, 360px);
-        max-height: calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        bottom: auto;
+        width: min(78vw, 320px);
+        max-height: min(72dvh, calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
         height: auto;
         z-index: 80;
         border: 1px solid rgba(200,152,60,0.28);
@@ -1121,7 +1121,9 @@
         border-radius: 0 16px 16px 0;
         background: #100d08;
         box-shadow: 18px 0 60px rgba(0,0,0,0.72), 0 1px 0 rgba(255,255,255,0.025) inset;
+        overflow-x: hidden;
         overflow-y: auto;
+        overscroll-behavior: contain;
         animation: mobileMenuSlide 220ms cubic-bezier(.2,.75,.25,1) both;
       }
       .app.mobile-menu-open .sb::before {
@@ -1242,8 +1244,8 @@
       .mobile-menu-btn { top: calc(54px + env(safe-area-inset-top)); }
       .app.mobile-menu-open .sb {
         top: calc(116px + env(safe-area-inset-top));
-        width: min(84vw, 360px);
-        max-height: calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        width: min(78vw, 320px);
+        max-height: min(72dvh, calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
       }
       .hd-logo {
         width: 100%;
