@@ -1112,14 +1112,14 @@
         left: 0;
         right: auto;
         bottom: 0;
-        width: min(84vw, 360px);
-        max-height: calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        width: min(82vw, 360px);
+        max-height: min(52vh, 430px);
         height: auto;
         z-index: 80;
         border: 1px solid rgba(200,152,60,0.28);
         border-left: 0;
         border-radius: 0 16px 16px 0;
-        background: #100d08;
+        background: #080705;
         box-shadow: 18px 0 60px rgba(0,0,0,0.72), 0 1px 0 rgba(255,255,255,0.025) inset;
         overflow-y: auto;
         animation: mobileMenuSlide 220ms cubic-bezier(.2,.75,.25,1) both;
@@ -1143,20 +1143,17 @@
         inset: 0;
         z-index: 70;
         background: rgba(0,0,0,0.46);
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(2px);
       }
       body.mobile-menu-lock { overflow: hidden; }
       .app.mobile-menu-open .sb::after { content: none; }
-      .sb-nav { display: flex; flex-direction: column; padding: 12px 14px max(16px, env(safe-area-inset-bottom)); gap: 3px; overscroll-behavior: contain; }
+      .sb-nav { display: flex; flex-direction: column; padding: 10px 16px 18px; gap: 4px; }
       .sb-div, .sb-foot { display: none; }
-      .sb-item { width: 100%; max-width: none; min-height: 56px; border-left: 2px solid transparent; border-bottom: 0; padding: 9px 12px; }
-      .sb-icon, .sb-icon svg { width: 20px; height: 20px; }
-      .sb-name { color: rgba(233,228,218,.88); font-size: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; }
-      .sb-desc { color: rgba(233,228,218,.64); font-size: 12px; letter-spacing: 0; opacity: 1; }
+      .sb-item { width: 100%; max-width: none; border-left: 2px solid transparent; border-bottom: 0; padding: 11px 12px; }
       .sb-item.on { border-left-color: var(--gold); }
       .sb-desc { display: block; }
       .sb-account-label { margin: 12px 4px 2px; }
-      .app.mobile-menu-open .sb-item { border-radius: 10px; }
+      .app.mobile-menu-open .sb-item { border-radius: 6px; }
       .app.mobile-menu-open .sb-item:hover { background: rgba(200,152,60,0.09); }
 
       .main {
@@ -1240,11 +1237,7 @@
         top: 12px;
       }
       .mobile-menu-btn { top: calc(54px + env(safe-area-inset-top)); }
-      .app.mobile-menu-open .sb {
-        top: calc(116px + env(safe-area-inset-top));
-        width: min(84vw, 360px);
-        max-height: calc(100dvh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      }
+      .app.mobile-menu-open .sb { top: calc(116px + env(safe-area-inset-top)); width: min(84vw, 360px); }
       .hd-logo {
         width: 100%;
         justify-content: center;
@@ -1267,7 +1260,8 @@
       .hd-user-info { grid-column: 4; grid-row: 1; min-width: 0; text-align: right; }
       .hd-user-av { grid-column: 5; grid-row: 1; width: 38px; height: 38px; }
       .hd-user-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .sb-item { gap: 10px; padding: 9px 10px; }
+      .sb-name { font-size: 8px; letter-spacing: 1px; }
+      .sb-item { gap: 7px; padding: 8px 10px; }
       .card-title, .challenge-title { letter-spacing: 2px; }
       .btn-primary, .challenge-btn { letter-spacing: 2px; }
       .modal-card {
