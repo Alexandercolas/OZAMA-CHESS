@@ -112,6 +112,7 @@
     .mobile-menu-btn { display: none; }
     .mobile-menu-backdrop { display: none; }
     .sb-mobile-actions { display: none; }
+    .sb-mobile-profile, .sb-mobile-search { display: none; }
 
     .heritage-stripes {
       display: inline-grid;
@@ -1106,7 +1107,7 @@
 
       .sb { display: none; }
       .app.mobile-menu-open .sb {
-        display: block;
+        display: flex;
         position: fixed;
         top: calc(76px + env(safe-area-inset-top));
         left: 0;
@@ -1115,7 +1116,6 @@
         width: min(74vw, 300px);
         max-height: min(72dvh, calc(100dvh - 76px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
         height: auto;
-        display: flex;
         flex-direction: column;
         z-index: 80;
         border: 1px solid rgba(200,152,60,0.28);
@@ -1139,6 +1139,53 @@
         border-bottom: 1px solid rgba(200,152,60,0.14);
         background: #100d08;
       }
+      .app.mobile-menu-open .sb-mobile-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 68px;
+        margin: 12px 14px 8px;
+        padding: 10px 12px;
+        border: 1px solid rgba(200,152,60,.2);
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(200,152,60,.12), rgba(200,152,60,.035));
+        color: var(--text);
+        text-decoration: none;
+      }
+      .sb-mobile-avatar {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        background: var(--s3);
+        color: var(--gold-2);
+        font: 700 18px var(--ft);
+      }
+      .sb-mobile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .sb-mobile-profile-copy { display: grid; gap: 3px; min-width: 0; flex: 1; }
+      .sb-mobile-username { overflow: hidden; color: var(--text); font: 700 13px var(--fb); text-overflow: ellipsis; white-space: nowrap; }
+      .sb-mobile-elo { color: var(--gold-2); font: 700 10px var(--fm); letter-spacing: .7px; }
+      .sb-mobile-profile-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: var(--gold); }
+      .app.mobile-menu-open .sb-mobile-search {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 42px;
+        margin: 0 14px 8px;
+        padding: 0 12px;
+        border: 1px solid rgba(233,228,218,.14);
+        border-radius: 10px;
+        background: #0b0906;
+        color: rgba(233,228,218,.52);
+      }
+      .sb-mobile-search svg { width: 16px; height: 16px; flex: 0 0 16px; }
+      .sb-mobile-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: 12px var(--fb); }
+      .sb-mobile-search input::placeholder { color: rgba(233,228,218,.48); }
+      .app.mobile-menu-open .sb-mobile-search:focus-within { border-color: rgba(200,152,60,.6); }
       @keyframes mobileMenuSlide {
         from { opacity: 0; transform: translateX(-100%); }
         to { opacity: 1; transform: translateX(0); }
@@ -1166,6 +1213,8 @@
         -webkit-overflow-scrolling: touch;
       }
       .sb-div, .sb-foot { display: none; }
+      .sb-mobile-section { margin: 8px 6px 4px; color: rgba(233,228,218,.42); font: 700 9px var(--fb); letter-spacing: 1.5px; text-transform: uppercase; }
+      .sb-mobile-section[hidden], .sb-item[hidden] { display: none; }
       .sb-item { width: 100%; max-width: none; min-height: 52px; border-left: 2px solid transparent; border-bottom: 0; padding: 8px 12px; }
       .sb-name { font-size: 12px; letter-spacing: .2px; }
       .sb-desc { font-size: 10px; letter-spacing: .1px; opacity: 1; }
@@ -1174,6 +1223,7 @@
       .sb-account-label { margin: 12px 4px 2px; }
       .app.mobile-menu-open .sb-item { border-radius: 6px; }
       .app.mobile-menu-open .sb-item:hover { background: rgba(200,152,60,0.09); }
+      .app.mobile-menu-open .sb-logout { flex: 0 0 auto; margin: 8px 14px max(10px, env(safe-area-inset-bottom)); padding: 10px 12px; border: 1px solid rgba(233,228,218,.12); border-radius: 10px; background: #100d08; }
 
       .main {
         padding: 24px 16px 36px;
@@ -1283,7 +1333,6 @@
       .hd-user-info { grid-column: 4; grid-row: 1; min-width: 0; text-align: right; }
       .hd-user-av { grid-column: 5; grid-row: 1; width: 38px; height: 38px; }
       .hd-user-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .sb-name { font-size: 8px; letter-spacing: 1px; }
       .sb-item { gap: 7px; padding: 8px 10px; }
       .card-title, .challenge-title { letter-spacing: 2px; }
       .btn-primary, .challenge-btn { letter-spacing: 2px; }
@@ -1353,75 +1402,85 @@
     <!-- SIDEBAR -->
     <div class="mobile-menu-backdrop" id="mobile-menu-backdrop" aria-hidden="true"></div>
     <aside class="sb oz-enter" style="--d:0">
+      <a class="sb-mobile-profile" href="/profile.html" aria-label="Abrir perfil">
+        <span class="sb-mobile-avatar" id="sb-mobile-avatar">?</span>
+        <span class="sb-mobile-profile-copy"><span class="sb-mobile-username" id="sb-mobile-username">—</span><span class="sb-mobile-elo" id="sb-mobile-elo">ELO 1200</span></span>
+        <svg class="sb-mobile-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+      <label class="sb-mobile-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="sb-mobile-search-input" type="search" placeholder="Buscar en el menú" data-i18n-placeholder="lobby.navSearch" aria-label="Buscar en el menú" data-i18n-aria-label="lobby.navSearch" autocomplete="off">
+      </label>
       <nav class="sb-nav" id="mobile-navigation" aria-label="Navegación principal">
-        <a class="sb-item on" href="/lobby.html#jugar" data-lobby-section="jugar" aria-current="location">
+        <div class="sb-mobile-section" data-mobile-menu-heading data-i18n="lobby.navPlayGroup">Jugar</div>
+        <a class="sb-item on" href="/lobby.html#jugar" data-menu-item data-lobby-section="jugar" aria-current="location">
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 20h10v2H7v-2Zm2-3h6l1 2H8l1-2Zm2-7h2l2 7H9l2-7Zm1-8 5 4-5 4-5-4 5-4Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navPlay">Jugar</span><span class="sb-desc" data-i18n="lobby.navPlayDesc">Partida rápida</span></div>
         </a>
-        <a class="sb-item" href="/damas.html">
+        <a class="sb-item" href="/damas.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v16H4V4Zm2 2v3h3V6H6Zm5 0v3h3V6h-3Zm5 0v3h3V6h-3ZM6 11v3h3v-3H6Zm5 0v3h3v-3h-3Zm5 0v3h3v-3h-3ZM6 16v3h3v-3H6Zm5 0v3h3v-3h-3Zm5 0v3h3v-3h-3Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="landing.damas">Damas</span><span class="sb-desc" data-i18n="lobby.navDamasDesc">Bot y online</span></div>
         </a>
-        <button class="sb-item" id="sidebar-bot-btn" type="button">
+        <button class="sb-item" id="sidebar-bot-btn" type="button" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 19 6v6c0 5-3 9-7 11-4-2-7-6-7-11V6l7-4Zm0 4-4 2v4c0 3 1.5 5.5 4 7 2.5-1.5 4-4 4-7V8l-4-2Zm-1 4h2v2h2v2h-2v2h-2v-2H9v-2h2v-2Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navBot">Bot</span><span class="sb-desc" data-i18n="lobby.navBotDesc">Practicar IA</span></div>
         </button>
-        <a class="sb-item" href="/lobby.html#salas" data-lobby-section="salas">
+        <a class="sb-item" href="/lobby.html#salas" data-menu-item data-lobby-section="salas">
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h2v18H5V3Zm4 1h10l-3 4 3 4H9V4Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navRooms">Salas</span><span class="sb-desc" data-i18n="lobby.navRoomsDesc">Crear o unirse</span></div>
         </a>
-        <a class="sb-item" href="/lobby.html#desafios" data-lobby-section="desafios">
+        <a class="sb-item" href="/lobby.html#desafios" data-menu-item data-lobby-section="desafios">
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m6 3 5 5-2 2-5-5V3h2Zm12 0h2v2l-5 5-2-2 5-5ZM4 20l6-6 2 2-6 6H4v-2Zm10-4 2-2 6 6v2h-2l-6-6Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navChallenges">Desafíos</span><span class="sb-desc" data-i18n="lobby.navChallengesDesc">Retar jugador</span></div>
         </a>
-        <a class="sb-item" href="/tournaments.html">
+        <div class="sb-mobile-section" data-mobile-menu-heading data-i18n="lobby.navExploreGroup">Explorar</div>
+        <a class="sb-item" href="/tournaments.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h4v3h6V3h4v6h-3.05a4.5 4.5 0 0 1-3.45 4.33V16h4v2H7v-2h4v-2.67A4.5 4.5 0 0 1 8.05 9H5V3Zm2 2v2h1.1a5 5 0 0 0 0-2H7Zm10 0h-1.1a5 5 0 0 1 0 2H17V5Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navTournaments">Torneos</span><span class="sb-desc" data-i18n="lobby.navTournamentsDesc">Eliminacion directa</span></div>
         </a>
-        <a class="sb-item" href="/training.html">
+        <a class="sb-item" href="/training.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-1.1 0-2 .9-2 2 0 .74.4 1.38 1 1.72V7H9a2 2 0 0 0-2 2v1.28A2 2 0 0 0 6 12a2 2 0 0 0 1 1.72V15a2 2 0 0 0 2 2h2v1.28a2 2 0 1 0 2 0V17h2a2 2 0 0 0 2-2v-1.28A2 2 0 0 0 18 12a2 2 0 0 0-1-1.72V9a2 2 0 0 0-2-2h-2V5.72A2 2 0 0 0 14 4c0-1.1-.9-2-2-2Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navTraining">Entrenamiento</span><span class="sb-desc" data-i18n="lobby.navTrainingDesc">Puzzles tácticos</span></div>
         </a>
-        <a class="sb-item" href="/openings.html">
+        <a class="sb-item" href="/openings.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm9 0h7a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-7V4Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navOpenings">Aperturas</span><span class="sb-desc" data-i18n="lobby.navOpeningsDesc">Explorador de teoría</span></div>
         </a>
         <div class="sb-div"></div>
-        <div class="sb-account-label eyebrow" data-i18n="lobby.account">Cuenta</div>
-        <a class="sb-item" href="/dashboard.html">
+        <div class="sb-account-label eyebrow sb-mobile-section" data-mobile-menu-heading data-i18n="lobby.account">Cuenta</div>
+        <a class="sb-item" href="/dashboard.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navDashboard">Panel</span><span class="sb-desc" data-i18n="lobby.navDashboardDesc">Resumen de ambos juegos</span></div>
         </a>
-        <a class="sb-item" href="/profile.html">
+        <a class="sb-item" href="/profile.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 12c4 0 8 2.2 8 5v1H4v-1c0-2.8 4-5 8-5Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="common.profile">Perfil</span><span class="sb-desc" data-i18n="lobby.navProfileDesc">Estadísticas</span></div>
         </a>
-        <a class="sb-item" href="/history.html">
+        <a class="sb-item" href="/history.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h14v3H5V4Zm0 5h14v3H5V9Zm0 5h9v3H5v-3Zm11 0h3v3h-3v-3Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navHistory">Historial</span><span class="sb-desc" data-i18n="lobby.navHistoryDesc">Partidas recientes</span></div>
         </a>
-        <a class="sb-item" href="/collection.html">
+        <a class="sb-item" href="/collection.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navCollection">Colección</span><span class="sb-desc" data-i18n="lobby.navCollectionDesc">Marcos de perfil</span></div>
         </a>
-        <a class="sb-item" href="/leaderboard.html">
+        <a class="sb-item" href="/leaderboard.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10v3h3v4c0 3-2 5-5 5h-1v2h3v2H7v-2h3v-2H9c-3 0-5-2-5-5V7h3V4Zm2 2v8h6V6H9Zm8 3v4c1-.4 2-1.2 2-2V9h-2ZM5 9v2c0 .8 1 1.6 2 2V9H5Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="landing.navRanking">Ranking</span><span class="sb-desc" data-i18n="lobby.navRankingDesc">Hall of Fame</span></div>
         </a>
-        <a class="sb-item" href="/settings.html">
+        <a class="sb-item" href="/settings.html" data-menu-item>
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 2 3 4-.5 1.5 3.5-3 2 1 4-3 2-3-2-3 2-3-2 1-4-3-2L6 4.5 10 5l2-3Zm0 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navSettings">Ajustes</span><span class="sb-desc" data-i18n="lobby.navSettingsDesc">Perfil y país</span></div>
         </a>
-        <a class="sb-item" href="/admin.html" data-admin-access hidden aria-hidden="true">
+        <a class="sb-item" href="/admin.html" data-admin-access data-menu-item hidden aria-hidden="true">
           <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 20 5v6c0 5.2-3.2 9.2-8 11-4.8-1.8-8-5.8-8-11V5l8-3Zm0 4L8 7.5V11c0 3.1 1.6 5.6 4 7 2.4-1.4 4-3.9 4-7V7.5L12 6Zm-1 3h2v5h-2V9Zm0 6h2v2h-2v-2Z"/></svg></span>
           <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navAdmin">Administración</span><span class="sb-desc" data-i18n="lobby.navAdminDesc">Control privado</span></div>
         </a>
-        <div class="sb-div"></div>
-        <a class="sb-item sb-logout" id="logout-sb" href="/login.html">
-          <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 11h10v2H4v-2Zm4-5 1.5 1.5L6 11l3.5 3.5L8 16l-6-5 6-5Zm7-2h5v16h-5v-2h3V6h-3V4Z"/></svg></span>
-          <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navLogout">Cerrar sesión</span><span class="sb-desc" data-i18n="lobby.navLogoutDesc">Salir de la cuenta</span></div>
-        </a>
       </nav>
+      <a class="sb-item sb-logout" id="logout-sb" href="/login.html">
+        <span class="sb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 11h10v2H4v-2Zm4-5 1.5 1.5L6 11l3.5 3.5L8 16l-6-5 6-5Zm7-2h5v16h-5v-2h3V6h-3V4Z"/></svg></span>
+        <div class="sb-txt"><span class="sb-name" data-i18n="lobby.navLogout">Cerrar sesión</span><span class="sb-desc" data-i18n="lobby.navLogoutDesc">Salir de la cuenta</span></div>
+      </a>
       <div class="sb-foot"><span class="heritage-stripes"><span></span></span><br>Dominican Heritage</div>
     </aside>
 
@@ -1701,6 +1760,9 @@
   const hdUsername = document.getElementById('hd-username');
   const hdElo      = document.getElementById('hd-elo');
   const hdAvatar   = document.getElementById('hd-avatar');
+  const sbMobileUsername = document.getElementById('sb-mobile-username');
+  const sbMobileElo = document.getElementById('sb-mobile-elo');
+  const sbMobileAvatar = document.getElementById('sb-mobile-avatar');
   const hdProBtn   = document.getElementById('hd-pro-btn');
   const qBadge     = document.getElementById('quick-elo-badge');
 
@@ -1709,8 +1771,14 @@
     const initial = (user.username || '?').charAt(0).toUpperCase();
     hdUsername.textContent = user.username || '—';
     hdElo.textContent      = `ELO ${user.elo || 1200}`;
+    if (sbMobileUsername) sbMobileUsername.textContent = user.username || '—';
+    if (sbMobileElo) sbMobileElo.textContent = `ELO ${user.elo || 1200}`;
     if (user.avatarImage) hdAvatar.innerHTML = `<img src="${escapeHtml(user.avatarImage)}" alt="">`;
     else hdAvatar.textContent = initial;
+    if (sbMobileAvatar) {
+      if (user.avatarImage) sbMobileAvatar.innerHTML = `<img src="${escapeHtml(user.avatarImage)}" alt="">`;
+      else sbMobileAvatar.textContent = initial;
+    }
     if (qBadge) qBadge.textContent = `ELO ${user.elo || 1200}`;
     if (hdProBtn) {
       const premiumUntil = user.premiumUntil ? new Date(user.premiumUntil) : null;
@@ -2136,6 +2204,26 @@
 
   const mobileMenuButton = document.getElementById('mobile-menu-btn');
   const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+  const mobileMenuSearch = document.getElementById('sb-mobile-search-input');
+  const mobileMenuItems = [...document.querySelectorAll('[data-menu-item]')];
+  const mobileMenuHeadings = [...document.querySelectorAll('[data-mobile-menu-heading]')];
+  function filterMobileMenu() {
+    const query = (mobileMenuSearch?.value || '').trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    mobileMenuItems.forEach((item) => {
+      const text = item.textContent.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      item.hidden = (!user.isAdmin && item.hasAttribute('data-admin-access')) || (Boolean(query) && !text.includes(query));
+    });
+    mobileMenuHeadings.forEach((heading) => {
+      let next = heading.nextElementSibling;
+      let hasMatch = false;
+      while (next && !next.matches('[data-mobile-menu-heading]')) {
+        if (next.matches('[data-menu-item]') && !next.hidden) hasMatch = true;
+        next = next.nextElementSibling;
+      }
+      heading.hidden = Boolean(query) && !hasMatch;
+    });
+  }
+  mobileMenuSearch?.addEventListener('input', filterMobileMenu);
   const mobileMenuApp = document.querySelector('.app');
   let mobileMenuLastFocus = null;
   function closeMobileMenu({ restoreFocus = true } = {}) {
