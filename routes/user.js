@@ -20,6 +20,7 @@ const { timeControlByKey } = require('../services/timeControls');
 const { maybeReconcilePremium } = require('../services/paypal');
 const Notification = require('../models/Notification');
 const { notify } = require('../services/notifications');
+const { isValidProfileAvatarImage } = require('../services/profile-avatar-image');
 
 const router = express.Router();
 // La clave es el usuario, no la IP: varios jugadores pueden compartir una red.
@@ -821,12 +822,15 @@ router.patch('/me', requireAuth, async (req, res) => {
     }
 
     if (updates.avatarImage !== undefined) {
-      const image = String(updates.avatarImage || '');
-      if (image && !/^data:image\/(png|jpeg|webp);base64,/.test(image)) {
+      if (typeof updates.avatarImage !== 'string') {
         return res.status(400).json({ error: 'Formato de foto invalido.' });
       }
+      const image = updates.avatarImage;
       if (image.length > 450000) {
         return res.status(413).json({ error: 'La foto es demasiado grande.' });
+      }
+      if (!isValidProfileAvatarImage(image)) {
+        return res.status(400).json({ error: 'La foto debe ser una imagen PNG, JPEG o WebP valida.' });
       }
       updates.avatarImage = image;
     }

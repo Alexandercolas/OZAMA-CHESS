@@ -624,42 +624,65 @@
 
     .profile-editor {
       display: grid;
-      grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.28fr);
-      gap: 20px 34px;
-      align-items: center;
-      padding: 22px 26px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+      grid-template-areas: "heading heading" "controls preview" "actions actions";
+      gap: 18px 24px;
+      align-items: start;
+      padding: 22px 24px;
       margin-bottom: 20px;
       border-color: rgba(200,152,60,0.24);
       background: linear-gradient(135deg, rgba(200,152,60,0.08), var(--surface));
     }
-    .profile-editor .edit-label { grid-column: 1; align-self: start; }
-    .profile-editor .avatar-picker,
-    .profile-editor .photo-tools,
-    .profile-editor .editor-fields { grid-column: 2; }
-    .profile-editor .avatar-picker {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-      width: 100%;
-    }
-    .profile-editor .avatar-choice { width: 100%; min-width: 0; }
-    .profile-editor .edit-select { min-width: 0; }
-    .editor-fields { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .profile-editor-heading { grid-area: heading; }
+    .profile-editor-controls { grid-area: controls; display: grid; gap: 12px; min-width: 0; }
+    .profile-editor-preview { grid-area: preview; position: sticky; top: 76px; min-width: 0; padding: 16px; border: 1px solid rgba(200,152,60,.22); border-radius: 12px; background: linear-gradient(145deg, rgba(200,152,60,.09), rgba(13,11,8,.64)); }
+    .profile-preview-kicker, .editor-control-label { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .profile-preview-main { display: flex; align-items: center; gap: 13px; margin-top: 14px; min-width: 0; }
+    .identity-preview-avatar { width: 68px; height: 68px; flex: 0 0 68px; font-size: 25px; box-shadow: 0 0 0 4px rgba(200,152,60,.12), 0 0 18px rgba(200,152,60,.18); }
+    .profile-preview-copy { min-width: 0; }
+    .profile-preview-name { overflow: hidden; color: var(--text); font: 700 15px var(--fb); text-overflow: ellipsis; white-space: nowrap; }
+    .profile-preview-country { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--dim); font: 700 10px var(--fm); letter-spacing: 1px; }
+    .profile-preview-country img { width: 21px !important; height: 15px !important; }
+    .profile-preview-rating { margin-top: 6px; color: var(--gold-2); font: 700 10px var(--fm); letter-spacing: .6px; }
+    .profile-preview-context { display: flex; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(200,152,60,.16); }
+    .profile-preview-context span { padding: 5px 8px; border: 1px solid rgba(200,152,60,.16); border-radius: 20px; color: rgba(233,228,218,.72); font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .profile-preview-note { margin-top: 10px; color: var(--dim); font-size: 11px; line-height: 1.5; }
+    .profile-editor .edit-label { align-self: start; }
+    .identity-mode { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+    .identity-mode-btn { min-height: 40px; border: 1px solid rgba(200,152,60,.2); border-radius: 8px; background: rgba(0,0,0,.18); color: var(--dim); font: 700 10px var(--fb); letter-spacing: .8px; cursor: pointer; }
+    .identity-mode-btn[aria-pressed="true"] { border-color: var(--gold); background: rgba(200,152,60,.13); color: var(--gold-2); }
+    .identity-mode-panel[hidden] { display: none; }
+    .profile-editor .avatar-picker { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; width: 100%; }
+    .profile-editor .avatar-choice { width: 100%; min-width: 0; min-height: 68px; }
+    .profile-editor .avatar-choice[aria-pressed="true"] { border-color: var(--gold-2); box-shadow: 0 0 0 2px rgba(200,152,60,.45), 0 8px 18px rgba(0,0,0,.3); }
+    .profile-editor .avatar-choice:focus-visible, .identity-mode-btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+    .photo-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 9px; }
+    .photo-upload { width: 100%; min-height: 42px; }
+    .photo-clear { min-height: 42px; padding: 8px 12px; border: 1px solid rgba(233,228,218,.18); border-radius: 8px; background: transparent; color: var(--dim); font: 700 10px var(--fb); cursor: pointer; }
+    .photo-clear:hover { border-color: var(--gold); color: var(--gold-2); }
+    .photo-hint, .photo-status { grid-column: 1 / -1; width: auto; }
+    .photo-status { min-height: 16px; }
+    .photo-status[data-state="error"], .profile-editor-status[data-state="error"] { color: #ef8d7f; }
+    .photo-status[data-state="success"], .profile-editor-status[data-state="success"] { color: #8fd8a5; }
+    .profile-country-field { display: grid; gap: 7px; }
+    .profile-country-field .edit-select { width: 100%; min-height: 42px; }
+    .editor-actions { grid-area: actions; display: flex; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(200,152,60,.16); }
+    .editor-actions .btn-save { min-width: 210px; min-height: 44px; }
+    .editor-actions .btn-save:disabled { opacity: .48; cursor: not-allowed; }
+    .profile-editor-status { min-height: 18px; color: var(--dim); font-size: 12px; line-height: 1.45; }
     .editor-intro { color: var(--dim); font-size: 12px; line-height: 1.5; margin-top: 6px; }
-    .profile-editor .photo-tools { margin-top: -4px; }
     @media (max-width: 600px) {
       .profile-hero { grid-template-columns: 1fr; gap: 16px; padding: 28px 18px 24px; text-align: center; }
       .hero-identity { display: grid; justify-items: center; }
       .profile-meta, .hero-status { justify-content: center; }
       .profile-bio { text-align: center; }
       .hero-score { border-left: 0; border-top: 1px solid rgba(200,152,60,0.18); text-align: left; }
-      .profile-editor { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
-      .profile-editor .edit-label,
-      .profile-editor .avatar-picker,
-      .profile-editor .photo-tools,
-      .profile-editor .editor-fields { grid-column: 1; }
-      .profile-editor .avatar-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .editor-fields { grid-template-columns: 1fr; }
+      .profile-editor { grid-template-columns: 1fr; grid-template-areas: "heading" "preview" "controls" "actions"; gap: 14px; padding: 17px; }
+      .profile-editor-preview { position: static; }
+      .profile-editor-controls { gap: 11px; }
+      .profile-editor .avatar-picker { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .editor-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .editor-actions .btn-save { width: 100%; min-width: 0; }
     }
 
     .friends-panel {
@@ -939,6 +962,13 @@
           const code = String(country).trim().toLowerCase();
           if (!/^[a-z]{2}$/.test(code)) return '<span class="country-code">--</span>';
           return `<img src="https://flagcdn.com/32x24/${code}.png" alt="${code.toUpperCase()}" style="width:28px;height:20px;border-radius:2px;object-fit:cover;vertical-align:middle;" onerror="this.outerHTML='<span class=&quot;country-code&quot;>${code.toUpperCase()}</span>'"/>`;
+        }
+
+        function getCountryName(country) {
+          return ({
+            DO: 'República Dominicana', US: 'Estados Unidos', ES: 'España', MX: 'México',
+            CO: 'Colombia', AR: 'Argentina', CL: 'Chile', PE: 'Perú', VE: 'Venezuela', OTHER: 'Otro',
+          })[country] || 'Otro';
         }
 
         function escapeHtml(value) {
@@ -1373,60 +1403,219 @@
     }
 
     function bindProfileEditor(user) {
-      let selectedAvatar = Number(user.avatar) || 0;
-      let avatarImage = user.avatarImage || '';
+      const originalAvatar = Math.abs(Number(user.avatar) || 0) % 6;
+      const originalAvatarImage = user.avatarImage || '';
+      const originalCountry = user.country || 'DO';
+      const premiumUntil = user.premiumUntil ? new Date(user.premiumUntil) : null;
+      const premiumActive = user.plan === 'premium' && (!premiumUntil || premiumUntil > new Date());
+      let selectedAvatar = originalAvatar;
+      let draftAvatarImage = originalAvatarImage;
+      let selectedCountry = originalCountry;
+      let identityMode = originalAvatarImage ? 'photo' : 'avatar';
+      let isSaving = false;
       const picker = document.getElementById('avatar-picker');
       const photoInput = document.getElementById('profile-photo-input');
-      const status = document.getElementById('photo-status');
+      const photoStatus = document.getElementById('photo-status');
+      const removePhotoButton = document.getElementById('profile-remove-photo');
       const saveButton = document.getElementById('profile-save-btn');
-      const saveMsg = document.getElementById('profile-save-msg');
+      const editorStatus = document.getElementById('profile-editor-status');
+      const countrySelect = document.getElementById('profile-country');
+      const previewAvatar = document.getElementById('profile-preview-avatar');
+      const previewCountry = document.getElementById('profile-preview-country');
+      const avatarModeButton = document.getElementById('profile-mode-avatar');
+      const photoModeButton = document.getElementById('profile-mode-photo');
+      const avatarPanel = document.getElementById('profile-avatar-panel');
+      const photoPanel = document.getElementById('profile-photo-panel');
+      const photoButtonText = document.getElementById('profile-photo-button-text');
+
+      function hasChanges() {
+        const nextAvatarImage = identityMode === 'photo' ? draftAvatarImage : '';
+        return selectedAvatar !== originalAvatar || nextAvatarImage !== originalAvatarImage || selectedCountry !== originalCountry;
+      }
+
+      function updateSaveControl(message = '', state = '') {
+        const changed = hasChanges();
+        const photoMissing = identityMode === 'photo' && !draftAvatarImage;
+        if (saveButton) {
+          saveButton.disabled = isSaving || !changed || photoMissing;
+          saveButton.textContent = isSaving ? 'Guardando…' : 'Guardar cambios';
+          saveButton.setAttribute('aria-busy', String(isSaving));
+        }
+        if (editorStatus) {
+          editorStatus.textContent = message || (photoMissing ? 'Elige una foto para usar esta opción.' : changed ? 'Tienes cambios pendientes.' : 'No hay cambios pendientes.');
+          if (state) editorStatus.dataset.state = state;
+          else delete editorStatus.dataset.state;
+        }
+      }
+
+      function renderEditorPreview() {
+        if (avatarModeButton) avatarModeButton.setAttribute('aria-pressed', String(identityMode === 'avatar'));
+        if (photoModeButton) photoModeButton.setAttribute('aria-pressed', String(identityMode === 'photo'));
+        if (avatarPanel) avatarPanel.hidden = identityMode !== 'avatar';
+        if (photoPanel) photoPanel.hidden = identityMode !== 'photo';
+        if (removePhotoButton) removePhotoButton.hidden = !draftAvatarImage;
+        if (photoButtonText) photoButtonText.textContent = draftAvatarImage ? 'Cambiar foto' : 'Elegir foto';
+
+        picker?.querySelectorAll('[data-avatar]').forEach((item) => {
+          const selected = Number(item.dataset.avatar) === selectedAvatar;
+          item.classList.toggle('active', selected && identityMode === 'avatar');
+          item.setAttribute('aria-pressed', String(selected && identityMode === 'avatar'));
+        });
+
+        if (previewAvatar) {
+          previewAvatar.className = `avatar-ring identity-preview-avatar${identityMode === 'avatar' ? ` avatar-${selectedAvatar}` : ''}${premiumActive ? ' premium' : ''}`;
+          previewAvatar.dataset.frame = user.equippedFrame || 'ninguno';
+          previewAvatar.replaceChildren();
+          if (identityMode === 'photo' && draftAvatarImage) {
+            const image = document.createElement('img');
+            image.src = draftAvatarImage;
+            image.alt = '';
+            previewAvatar.appendChild(image);
+          } else {
+            previewAvatar.textContent = (user.username || '?').charAt(0).toUpperCase();
+          }
+        }
+        if (previewCountry) {
+          previewCountry.innerHTML = `${getFlag(selectedCountry)}<span>${escapeHtml(getCountryName(selectedCountry))}</span>`;
+        }
+        updateSaveControl();
+      }
+
+      function selectIdentityMode(mode) {
+        identityMode = mode;
+        if (photoStatus) {
+          photoStatus.textContent = '';
+          delete photoStatus.dataset.state;
+        }
+        renderEditorPreview();
+      }
+
+      function prepareAvatarImage(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+            reject(new Error('Elige una imagen PNG, JPG o WebP.'));
+            return;
+          }
+          if (!file.size || file.size > 5 * 1024 * 1024) {
+            reject(new Error('La imagen original debe pesar menos de 5 MB.'));
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+          reader.onload = () => {
+            const image = new Image();
+            image.onerror = () => reject(new Error('El archivo no contiene una imagen válida.'));
+            image.onload = () => {
+              if (image.width > 8192 || image.height > 8192 || image.width * image.height > 24000000) {
+                reject(new Error('La imagen tiene demasiada resolución.'));
+                return;
+              }
+              try {
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                if (!context) throw new Error();
+                const size = 256;
+                const sourceSize = Math.min(image.width, image.height);
+                const sourceX = Math.floor((image.width - sourceSize) / 2);
+                const sourceY = Math.floor((image.height - sourceSize) / 2);
+                canvas.width = size;
+                canvas.height = size;
+                context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, 0, 0, size, size);
+                const result = canvas.toDataURL('image/jpeg', 0.82);
+                const payload = result.slice(result.indexOf(',') + 1);
+                const padding = payload.endsWith('==') ? 2 : payload.endsWith('=') ? 1 : 0;
+                const outputBytes = Math.floor(payload.length * 3 / 4) - padding;
+                if (outputBytes > 320 * 1024) {
+                  reject(new Error('La foto preparada supera el límite de 320 KB.'));
+                  return;
+                }
+                resolve(result);
+              } catch (_) {
+                reject(new Error('No se pudo preparar la imagen.'));
+              }
+            };
+            image.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
 
       picker?.addEventListener('click', (event) => {
         const button = event.target.closest('[data-avatar]');
         if (!button) return;
         selectedAvatar = Number(button.dataset.avatar) || 0;
-        picker.querySelectorAll('[data-avatar]').forEach((item) => item.classList.toggle('active', item === button));
+        selectIdentityMode('avatar');
       });
+
+      avatarModeButton?.addEventListener('click', () => selectIdentityMode('avatar'));
+      photoModeButton?.addEventListener('click', () => selectIdentityMode('photo'));
+      removePhotoButton?.addEventListener('click', () => selectIdentityMode('avatar'));
 
       photoInput?.addEventListener('change', () => {
         const file = photoInput.files?.[0];
         if (!file) return;
-        if (file.size > 320 * 1024) {
-          if (status) status.textContent = 'La foto supera 320 KB';
+        if (photoStatus) { photoStatus.textContent = 'Preparando foto…'; delete photoStatus.dataset.state; }
+        prepareAvatarImage(file).then((result) => {
+          draftAvatarImage = result;
+          selectIdentityMode('photo');
+          if (photoStatus) { photoStatus.textContent = 'Foto lista. Guarda para aplicarla.'; photoStatus.dataset.state = 'success'; }
+        }).catch((error) => {
+          if (photoStatus) { photoStatus.textContent = error.message || 'No se pudo preparar la imagen.'; photoStatus.dataset.state = 'error'; }
+        }).finally(() => {
           photoInput.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-          avatarImage = String(reader.result || '');
-          if (status) status.textContent = 'Foto lista para guardar';
-        };
-        reader.readAsDataURL(file);
+        });
+      });
+
+      countrySelect?.addEventListener('change', () => {
+        selectedCountry = countrySelect.value;
+        renderEditorPreview();
       });
 
       saveButton?.addEventListener('click', async () => {
-        saveButton.disabled = true;
+        if (isSaving || !hasChanges() || (identityMode === 'photo' && !draftAvatarImage)) return;
+        isSaving = true;
+        updateSaveControl('Guardando tus cambios…');
         try {
           const response = await fetch('/api/user/me', {
             method: 'PATCH',
             headers: { Authorization: `Bearer ${_token}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({
               avatar: selectedAvatar,
-              avatarImage,
-              country: document.getElementById('profile-country')?.value || user.country || 'DO',
+              avatarImage: identityMode === 'photo' ? draftAvatarImage : '',
+              country: selectedCountry,
             }),
           });
-          if (!response.ok) throw new Error();
-          const data = await response.json();
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data?.user) {
+            if (response.status === 413) throw new Error('La foto supera el límite permitido.');
+            if (response.status === 400) throw new Error(data.error || 'Revisa el formato de la foto y el país.');
+            throw new Error('No se pudieron guardar los cambios. Inténtalo de nuevo.');
+          }
           localStorage.setItem('ozama-user', JSON.stringify(data.user));
           renderProfile(data.user);
-          if (saveMsg) saveMsg.style.display = 'inline';
-        } catch (_) {
-          if (status) status.textContent = 'No se pudieron guardar los cambios';
+          const nextStatus = document.getElementById('profile-editor-status');
+          if (nextStatus) {
+            nextStatus.textContent = 'Perfil guardado. Se aplicará en las próximas partidas.';
+            nextStatus.dataset.state = 'success';
+          }
+        } catch (error) {
+          isSaving = false;
+          if (editorStatus) {
+            editorStatus.textContent = error.message || 'No se pudieron guardar los cambios. Inténtalo de nuevo.';
+            editorStatus.dataset.state = 'error';
+          }
         } finally {
-          saveButton.disabled = false;
+          if (saveButton.isConnected) {
+            isSaving = false;
+            saveButton.disabled = !hasChanges() || (identityMode === 'photo' && !draftAvatarImage);
+            saveButton.textContent = 'Guardar cambios';
+            saveButton.setAttribute('aria-busy', 'false');
+          }
         }
       });
+
+      renderEditorPreview();
     }
 
     function renderProfile(user) {
@@ -1478,25 +1667,53 @@
 
         <div class="container">
 
-          <section class="profile-editor oz-card oz-enter" aria-label="Editar perfil">
-            <div class="edit-label">
-              <div class="section-title" style="margin-bottom:0;border-bottom:0;padding-bottom:0;">Personalizar perfil</div>
-              <div class="editor-intro">Elige la identidad visual que verán tus rivales en el lobby y durante la partida.</div>
+          <section class="profile-editor oz-card oz-enter" aria-labelledby="profile-editor-title">
+            <header class="profile-editor-heading">
+              <div class="section-title" id="profile-editor-title" style="margin-bottom:0;border-bottom:0;padding-bottom:0;">Personalizar perfil</div>
+              <div class="editor-intro">Elige cómo te reconocerán tus rivales. La vista previa muestra tu identidad en Ozama.</div>
+            </header>
+            <aside class="profile-editor-preview" aria-label="Vista previa de tu identidad">
+              <div class="profile-preview-kicker">Así te verán</div>
+              <div class="profile-preview-main">
+                <div class="avatar-ring identity-preview-avatar avatar-${avatar}${premiumActive ? ' premium' : ''}" id="profile-preview-avatar" data-frame="${escapeHtml(user.equippedFrame || 'ninguno')}" data-initial="${initial}">${avatarImage ? `<img src="${escapeHtml(avatarImage)}" alt="">` : initial}</div>
+                <div class="profile-preview-copy">
+                  <div class="profile-preview-name" id="profile-preview-name">${username}</div>
+                  <div class="profile-preview-country" id="profile-preview-country">${getFlag(user.country)}<span>${escapeHtml(getCountryName(user.country || 'DO'))}</span></div>
+                  <div class="profile-preview-rating" id="profile-preview-rating">ELO ${heroEloValue(currentGame, user)}</div>
+                </div>
+              </div>
+              <div class="profile-preview-context"><span>Lobby</span><span>Nuevas partidas</span></div>
+              <p class="profile-preview-note">Los cambios aparecerán cuando guardes y en las próximas partidas.</p>
+            </aside>
+            <div class="profile-editor-controls">
+              <div class="identity-mode" role="group" aria-label="Tipo de identidad">
+                <button class="identity-mode-btn" id="profile-mode-avatar" type="button" aria-pressed="${avatarImage ? 'false' : 'true'}">Avatar Ozama</button>
+                <button class="identity-mode-btn" id="profile-mode-photo" type="button" aria-pressed="${avatarImage ? 'true' : 'false'}">Foto propia</button>
+              </div>
+              <div class="identity-mode-panel" id="profile-avatar-panel" ${avatarImage ? 'hidden' : ''}>
+                <div class="editor-control-label" style="margin-bottom:8px;">Elige tu avatar</div>
+                <div class="avatar-picker" id="avatar-picker">
+                  ${avatarPresets.map(([label, mark], n) => `<button class="avatar-choice ${n === avatar ? 'active' : ''} avatar-${n}" type="button" data-avatar="${n}" aria-pressed="${n === avatar ? 'true' : 'false'}" aria-label="Avatar ${escapeHtml(label)}"><span class="avatar-glyph">${mark}</span><span class="avatar-name">${escapeHtml(label)}</span></button>`).join('')}
+                </div>
+              </div>
+              <div class="identity-mode-panel" id="profile-photo-panel" ${avatarImage ? '' : 'hidden'}>
+                <div class="photo-tools">
+                  <label class="photo-upload"><span id="profile-photo-button-text">${avatarImage ? 'Cambiar foto' : 'Elegir foto'}</span><input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
+                  <button class="photo-clear" id="profile-remove-photo" type="button" ${avatarImage ? '' : 'hidden'}>Usar avatar</button>
+                  <span class="photo-status" id="photo-status" role="status" aria-live="polite"></span>
+                  <span class="photo-hint">PNG, JPG o WEBP. Máximo 320 KB.</span>
+                </div>
+              </div>
+              <label class="profile-country-field" for="profile-country">
+                <span class="editor-control-label">País que verán tus rivales</span>
+                <select class="edit-select" id="profile-country">
+                  ${[['DO','República Dominicana'],['US','Estados Unidos'],['ES','España'],['MX','México'],['CO','Colombia'],['AR','Argentina'],['CL','Chile'],['PE','Perú'],['VE','Venezuela'],['OTHER','Otro']].map(([code, name]) => `<option value="${code}" ${code === (user.country || 'DO') ? 'selected' : ''}>${name} (${code})</option>`).join('')}
+                </select>
+              </label>
             </div>
-            <div class="avatar-picker" id="avatar-picker">
-              ${avatarPresets.map(([label, mark], n) => `<button class="avatar-choice ${n === avatar ? 'active' : ''} avatar-${n}" type="button" data-avatar="${n}" aria-label="Avatar ${escapeHtml(label)}"><span class="avatar-glyph">${mark}</span><span class="avatar-name">${escapeHtml(label)}</span></button>`).join('')}
-            </div>
-            <div class="photo-tools">
-              <label class="photo-upload">Cambiar foto<input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
-              <span class="photo-status" id="photo-status"></span>
-              <span class="photo-hint">PNG, JPG o WEBP. Máximo 320 KB.</span>
-            </div>
-            <div class="editor-fields">
-              <select class="edit-select" id="profile-country" aria-label="País">
-                ${['DO','US','ES','MX','CO','AR','CL','PE','VE','OTHER'].map((code) => `<option value="${code}" ${code === (user.country || 'DO') ? 'selected' : ''}>${code}</option>`).join('')}
-              </select>
-              <button class="btn-save btn-primary" id="profile-save-btn" type="button">Guardar cambios</button>
-              <span class="save-msg" id="profile-save-msg">Guardado</span>
+            <div class="editor-actions">
+              <button class="btn-save btn-primary" id="profile-save-btn" type="button" disabled>Guardar cambios</button>
+              <span class="profile-editor-status" id="profile-editor-status" role="status" aria-live="polite">No hay cambios pendientes.</span>
             </div>
           </section>
 
