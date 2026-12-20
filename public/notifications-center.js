@@ -83,8 +83,11 @@ const OZAMA_NOTIFS = (() => {
   }
 
   function toggle() {
-    _open = !_open;
+    const nextOpen = !_open;
+    if (nextOpen) document.dispatchEvent(new Event('ozama:notifications-open'));
+    _open = nextOpen;
     document.getElementById('hd-bell-dropdown')?.classList.toggle('hidden', !_open);
+    document.getElementById('hd-bell-btn')?.setAttribute('aria-expanded', String(_open));
     if (_open && !_loaded) load();
   }
 
@@ -92,6 +95,7 @@ const OZAMA_NOTIFS = (() => {
     if (!_open) return;
     _open = false;
     document.getElementById('hd-bell-dropdown')?.classList.add('hidden');
+    document.getElementById('hd-bell-btn')?.setAttribute('aria-expanded', 'false');
   }
 
   async function markAllRead() {
@@ -124,9 +128,14 @@ const OZAMA_NOTIFS = (() => {
       const wrap = document.getElementById('hd-bell-wrap');
       if (_open && wrap && !wrap.contains(e.target)) close();
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !_open) return;
+      close();
+      document.getElementById('hd-bell-btn')?.focus({ preventScroll: true });
+    });
     if (socket) socket.on('notification', receiveLive);
   }
 
-  return { init, toggle, markAllRead, onClickItem };
+  return { init, toggle, close, markAllRead, onClickItem };
 })();
 window.OZAMA_NOTIFS = OZAMA_NOTIFS;
