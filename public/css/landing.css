@@ -1544,3 +1544,166 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .hero-stage, .stage-float { animation: none; transition: none; }
 }
+
+
+/* Cinematic hero: let the original OZAMA knight artwork lead the composition. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(900px, 100svh);
+  padding: clamp(112px, 13vh, 154px) clamp(22px, 6.2vw, 104px) 84px;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #080705;
+  background-image:
+    linear-gradient(90deg,
+      rgba(5,4,3,.98) 0%,
+      rgba(5,4,3,.94) 25%,
+      rgba(5,4,3,.76) 43%,
+      rgba(5,4,3,.24) 67%,
+      rgba(5,4,3,.10) 100%),
+    linear-gradient(0deg, rgba(5,4,3,.82) 0%, transparent 31%, rgba(5,4,3,.18) 100%),
+    url('/assets/brand/ozama-hero-brutal.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center, center, 68% center;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(226,185,96,.15), transparent 33%),
+    radial-gradient(ellipse at 52% 100%, rgba(200,152,60,.09), transparent 38%),
+    linear-gradient(90deg, transparent 54%, rgba(8,6,4,.06) 100%);
+  mix-blend-mode: screen;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 24%;
+  pointer-events: none;
+  background: linear-gradient(0deg, #080705 0%, rgba(8,7,5,.7) 28%, transparent 100%);
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  max-width: 760px;
+  padding-block: 22px;
+}
+.hero h1 {
+  font-size: clamp(70px, 9.3vw, 142px);
+  line-height: .82;
+  letter-spacing: clamp(1px, .35vw, 6px);
+  color: #f1dfb6;
+  text-shadow: 0 3px 0 rgba(0,0,0,.8), 0 0 55px rgba(200,152,60,.32);
+}
+.hero-subtitle {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: clamp(15px, 1.5vw, 21px);
+  letter-spacing: clamp(1.8px, .28vw, 4px);
+  line-height: 1.35;
+  text-shadow: 0 2px 18px rgba(0,0,0,.9);
+}
+.hero-text {
+  max-width: 540px;
+  margin-top: 18px;
+  color: rgba(246,237,220,.82);
+  font-size: clamp(14px, 1.08vw, 16px);
+  line-height: 1.85;
+  text-shadow: 0 2px 14px rgba(0,0,0,.95);
+}
+.hero .game-select-label {
+  margin-top: 30px;
+  color: rgba(241,223,182,.76);
+}
+.hero .game-select {
+  width: min(100%, 590px);
+  gap: 12px;
+}
+.hero .game-card {
+  min-height: 112px;
+  padding: 19px 18px;
+  border: 1px solid rgba(226,185,96,.34);
+  background: linear-gradient(145deg, rgba(17,13,8,.82), rgba(12,9,6,.62));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 14px 35px rgba(0,0,0,.22);
+  backdrop-filter: blur(8px);
+}
+.hero .game-card:hover {
+  border-color: rgba(244,210,137,.82);
+  background: linear-gradient(145deg, rgba(47,34,17,.9), rgba(12,9,6,.76));
+  box-shadow: 0 16px 40px rgba(0,0,0,.35), 0 0 26px rgba(200,152,60,.16);
+}
+.hero .game-card .g-icon {
+  color: #f1d28e;
+  font-size: 31px;
+  text-shadow: 0 0 20px rgba(226,185,96,.28);
+}
+.hero .game-card .g-name { color: #f1d28e; }
+.hero .game-card .g-tag { color: rgba(246,237,220,.68); }
+.hero .hero-actions { margin-top: 18px; }
+.hero .btn-primary {
+  box-shadow: 0 10px 30px rgba(200,152,60,.22), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.hero .hero-meta {
+  margin-top: 26px;
+  color: rgba(246,237,220,.58);
+  text-shadow: 0 2px 10px rgba(0,0,0,.9);
+}
+.hero-stage { display: none !important; }
+
+@media (min-width: 1500px) {
+  .hero { background-position: center, center, 72% center; }
+}
+@media (max-width: 1100px) {
+  .hero {
+    min-height: auto;
+    padding-top: 138px;
+    padding-bottom: 86px;
+    background-position: center, center, 70% center;
+  }
+  .hero-copy { max-width: 680px; }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 112px 22px 64px;
+    background-image:
+      linear-gradient(90deg, rgba(5,4,3,.91), rgba(5,4,3,.66) 60%, rgba(5,4,3,.45)),
+      linear-gradient(0deg, rgba(5,4,3,.94), transparent 58%),
+      url('/assets/brand/ozama-hero-brutal.jpg');
+    background-size: cover;
+    background-position: center, center, 66% center;
+  }
+  .hero-copy { width: 100%; max-width: 620px; }
+  .hero h1 { font-size: clamp(62px, 13vw, 100px); }
+  .hero-text { max-width: 52ch; }
+}
+@media (max-width: 520px) {
+  .hero {
+    padding: 100px 18px 52px;
+    background-image:
+      linear-gradient(90deg, rgba(5,4,3,.88), rgba(5,4,3,.64)),
+      linear-gradient(0deg, rgba(5,4,3,.98), rgba(5,4,3,.18) 75%),
+      url('/assets/brand/ozama-hero-brutal.jpg');
+    background-position: center, center, 65% top;
+    background-size: cover, cover, auto 100%;
+  }
+  .hero h1 { font-size: clamp(54px, 16vw, 76px); }
+  .hero-subtitle { font-size: 14px; letter-spacing: 1.8px; }
+  .hero-text { display: block; font-size: 13px; line-height: 1.7; }
+  .hero .game-select { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .hero .game-card { min-width: 0; min-height: 110px; padding: 14px 9px; }
+  .hero .game-card .g-icon { font-size: 25px; }
+  .hero .game-card .g-name { font-size: 11px; letter-spacing: 1px; }
+  .hero .game-card .g-tag { font-size: 9px; }
+  .hero .hero-meta { display: flex; gap: 10px 14px; font-size: 8px; }
+  .hero .hero-actions { flex-direction: row; align-items: center; }
+  .hero .btn-primary, .hero .btn-secondary { width: auto; flex: 1; }
+}
