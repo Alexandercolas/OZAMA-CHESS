@@ -140,22 +140,136 @@
       }).join('');
     }
 
-    function renderRankingState(kind,message){
-      const table=document.getElementById('lb-table');if(!table)return;table.setAttribute('aria-busy',kind==='loading'?'true':'false');
-      if(kind==='loading')table.innerHTML=`<div class="lb-skeleton" aria-label="Cargando ranking">${Array.from({length:5},()=>'<div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div>').join('')}</div><p class="lb-waking" id="lb-waking" hidden>${window.OZAMA_I18N?.t('landing.serverWaking')||'El servidor está despertando…'}</p>`;
-      if(kind==='error')table.innerHTML=`<div class="lb-state"><p>${escapeHtml(message)}</p><button class="btn-secondary lb-retry" type="button" id="lb-retry">${window.OZAMA_I18N?.t('landing.retry')||'Reintentar'}</button></div>`;
+    function renderRankingState(kind, message) {
+      const table = document.getElementById('lb-table');
+      if (!table) return;
+
+      table.setAttribute('aria-busy', kind === 'loading' ? 'true' : 'false');
+
+      if (kind === 'loading') {
+        const skeletonRows = Array.from(
+          { length: 5 },
+          () => '<div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div>'
+        ).join('');
+
+        table.innerHTML = `
+          <div class="lb-skeleton" aria-label="Cargando ranking">${skeletonRows}</div>
+          <p class="lb-waking" id="lb-waking" hidden>
+            ${window.OZAMA_I18N?.t('landing.serverWaking') || 'El servidor está despertando…'}
+          </p>
+        `;
+        return;
+      }
+
+      if (kind === 'error') {
+        table.innerHTML = `
+          <div class="lb-state">
+            <p>${escapeHtml(message)}</p>
+            <button class="btn-secondary lb-retry" type="button" id="lb-retry">
+              ${window.OZAMA_I18N?.t('landing.retry') || 'Reintentar'}
+            </button>
+          </div>
+        `;
+      }
     }
-    let leaderboardRequest=0;
-    async function loadLeaderboard(){
-      const requestId=++leaderboardRequest,table=document.getElementById('lb-table');if(!table)return;renderRankingState('loading');
-      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000),wake=setTimeout(()=>{if(requestId===leaderboardRequest){const el=document.getElementById('lb-waking');if(el)el.hidden=false;}},3000);
-      try{const response=await fetch('/api/user/leaderboard',{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error('leaderboard');const data=await response.json();if(requestId!==leaderboardRequest)return;renderLeaderboard(Array.isArray(data.players)?data.players:[]);table.setAttribute('aria-busy','false');}
-      catch(error){if(requestId!==leaderboardRequest)return;renderRankingState('error',error?.name==='AbortError'?(window.OZAMA_I18N?.t('landing.rankingTimeout')||'El servidor tardó demasiado en responder.'):(window.OZAMA_I18N?.t('landing.rankingLoadError')||'No se pudo cargar el ranking.'));}
-      finally{clearTimeout(timeout);clearTimeout(wake);}
+
+    let leaderboardRequest = 0;
+
+    async function loadLeaderboard() {
+      const requestId = ++leaderboardRequest;
+      const table = document.getElementById('lb-table');
+      if (!table) return;
+
+      renderRankingState('loading');
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      const wakeNotice = window.setTimeout(() => {
+        if (requestId !== leaderboardRequest) return;
+        const notice = document.getElementById('lb-waking');
+        if (notice) notice.hidden = false;
+      }, 3000);
+
+      try {
+        const response = await fetch('/api/user/leaderboard', {
+          signal: controller.signal,
+          cache: 'no-store',
+        });
+
+        if (!response.ok) throw new Error('leaderboard');
+
+        const data = await response.json();
+        if (requestId !== leaderboardRequest) return;
+
+        renderLeaderboard(Array.isArray(data.players) ? data.players : []);
+        table.setAttribute('aria-busy', 'false');
+      } catch (error) {
+        if (requestId !== leaderboardRequest) return;
+
+        const message = error?.name === 'AbortError'
+          ? (window.OZAMA_I18N?.t('landing.rankingTimeout') || 'El servidor tardó demasiado en responder.')
+          : (window.OZAMA_I18N?.t('landing.rankingLoadError') || 'No se pudo cargar el ranking.');
+
+        renderRankingState('error', message);
+      } finally {
+        window.clearTimeout(timeout);
+        window.clearTimeout(wakeNotice);
+      }
     }
-    document.addEventListener('click',event=>{if(event.target.closest('#lb-retry'))loadLeaderboard();});loadLeaderboard();document.addEventListener('ozama:language-changed',loadLeaderboard);
-    const nav=document.querySelector('.nav'),toggle=document.querySelector('.nav-toggle'),links=document.getElementById('primary-navigation');
-    if(toggle&&links){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Abrir menú':'Cerrar menú');nav?.classList.toggle('menu-open',!open);});links.addEventListener('click',event=>{if(event.target.closest('a')){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');nav?.classList.remove('menu-open');}});document.addEventListener('keydown',event=>{if(event.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav?.classList.remove('menu-open');}});}
-    const sectionLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')],sections=sectionLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
-    if('IntersectionObserver'in window&&sections.length){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)sectionLinks.forEach(link=>{if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}),{rootMargin:'-25% 0px -60% 0px'});sections.forEach(section=>observer.observe(section));}
+
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('#lb-retry')) loadLeaderboard();
+    });
+
+    loadLeaderboard();
+    document.addEventListener('ozama:language-changed', loadLeaderboard);
+
+    // Menú móvil: el botón de juego permanece visible fuera del panel desplegable.
+    const nav = document.querySelector('.nav');
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.getElementById('primary-navigation');
+
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!isExpanded));
+        navToggle.setAttribute('aria-label', isExpanded ? 'Abrir menú' : 'Cerrar menú');
+        nav?.classList.toggle('menu-open', !isExpanded);
+      });
+
+      navLinks.addEventListener('click', (event) => {
+        if (!event.target.closest('a')) return;
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Abrir menú');
+        nav?.classList.remove('menu-open');
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Abrir menú');
+        nav?.classList.remove('menu-open');
+      });
+    }
+
+    const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const sections = sectionLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          sectionLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === '#' + entry.target.id;
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
     })();
