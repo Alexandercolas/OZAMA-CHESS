@@ -43,12 +43,9 @@
       const navProfile = document.getElementById('nav-profile');
       const navCta = document.getElementById('nav-cta');
       const ctaPlay = document.getElementById('cta-play');
-      const ctaBot = document.getElementById('cta-bot');
-      const ctaRegister = document.getElementById('cta-register');
+      const heroPlay = document.getElementById('hero-play');
       const rankingRegister = document.getElementById('ranking-register');
       const finalPlay = document.getElementById('final-play');
-      const finalBot = document.getElementById('final-bot');
-      const finalLogin = document.getElementById('final-login');
 
       if (isLoggedIn) {
         if (navProfile) {
@@ -63,19 +60,15 @@
           if (storedUser.isAdmin) el.removeAttribute('aria-hidden');
           else el.setAttribute('aria-hidden', 'true');
         });
-        if (navCta) { navCta.textContent = t('common.goToLobby', 'Ir al lobby'); navCta.href = '/lobby.html'; }
+        if (navCta) { navCta.textContent = t('landing.playNow', 'Jugar ahora'); navCta.href = '/lobby.html'; }
         if (ctaPlay) ctaPlay.href = '/lobby.html';
-        if (ctaBot) ctaBot.href = '/lobby.html#bot';
-        if (ctaRegister) { ctaRegister.textContent = t('common.viewProfile', 'Ver perfil'); ctaRegister.href = '/profile.html'; }
+        if (heroPlay) heroPlay.href = '/lobby.html';
         if (rankingRegister) { rankingRegister.textContent = t('landing.viewMyProfile', 'Ver mi perfil'); rankingRegister.href = '/profile.html'; }
         if (finalPlay) finalPlay.href = '/lobby.html';
-        if (finalBot) finalBot.href = '/lobby.html#bot';
-        if (finalLogin) { finalLogin.textContent = t('common.viewProfile', 'Ver perfil'); finalLogin.href = '/profile.html'; }
       } else {
-        if (navCta) navCta.textContent = t('common.playNow', 'Jugar ahora');
-        if (ctaRegister) ctaRegister.textContent = t('landing.createAccount', 'Crear cuenta');
+        if (navCta) navCta.textContent = t('landing.playNow', 'Jugar ahora');
+        if (heroPlay) heroPlay.textContent = t('landing.playNow', 'Jugar ahora');
         if (rankingRegister) rankingRegister.textContent = t('landing.viewFullRanking', 'Ver ranking completo');
-        if (finalLogin) finalLogin.textContent = t('landing.finalLogin', 'Iniciar sesión');
       }
     }
 
@@ -99,7 +92,7 @@
 
     function avatarMarkup(player) {
       if (player.avatarImage) {
-        return `<span class="avatar"><img src="${escapeHtml(player.avatarImage)}" alt=""></span>`;
+        return `<span class="avatar"><img src="${escapeHtml(player.avatarImage)}" alt="Avatar de ${escapeHtml(player.username || 'jugador')}" loading="lazy" width="38" height="38"></span>`;
       }
       const initial = escapeHtml((player.username || '?').charAt(0).toUpperCase());
       return `<span class="avatar" aria-hidden="true">${initial}</span>`;
@@ -133,7 +126,7 @@
               <div>
                 <div class="player-name">${username}</div>
                 <div class="player-country">
-                  <img class="flag" src="https://flagcdn.com/40x30/${code}.png" alt="${code.toUpperCase()}" onerror="this.style.visibility='hidden'">
+                  <img class="flag" src="https://flagcdn.com/40x30/${code}.png" alt="Bandera de ${code.toUpperCase()}" loading="lazy" width="24" height="18" onerror="this.style.visibility='hidden'">
                   <span>${code.toUpperCase()}</span>
                 </div>
               </div>
@@ -147,23 +140,22 @@
       }).join('');
     }
 
-    async function loadLeaderboard() {
-      try {
-        const response = await fetch('/api/user/leaderboard');
-        if (!response.ok) throw new Error('leaderboard');
-        const data = await response.json();
-        renderLeaderboard(Array.isArray(data.players) ? data.players : []);
-      } catch (_) {
-        const table = document.getElementById('lb-table');
-        if (table) table.innerHTML = `<div class="lb-empty">${window.OZAMA_I18N?.t('landing.rankingLoadError') || 'No se pudo cargar el ranking.'}</div>`;
-      }
+    function renderRankingState(kind,message){
+      const table=document.getElementById('lb-table');if(!table)return;table.setAttribute('aria-busy',kind==='loading'?'true':'false');
+      if(kind==='loading')table.innerHTML=`<div class="lb-skeleton" aria-label="Cargando ranking">${Array.from({length:5},()=>'<div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div>').join('')}</div><p class="lb-waking" id="lb-waking" hidden>${window.OZAMA_I18N?.t('landing.serverWaking')||'El servidor está despertando…'}</p>`;
+      if(kind==='error')table.innerHTML=`<div class="lb-state"><p>${escapeHtml(message)}</p><button class="btn-secondary lb-retry" type="button" id="lb-retry">${window.OZAMA_I18N?.t('landing.retry')||'Reintentar'}</button></div>`;
     }
-
-    loadLeaderboard();
-    // El estado vacio/error del ranking se escribe con innerHTML (no
-    // [data-i18n]), asi que un cambio de idioma DESPUES de la primera
-    // carga no lo tocaba -- se detecto probando el switcher en vivo con
-    // una base sin jugadores. Re-cargar es barato y tambien refresca
-    // cualquier fila real que ya se hubiera pintado.
-    document.addEventListener('ozama:language-changed', loadLeaderboard);
+    let leaderboardRequest=0;
+    async function loadLeaderboard(){
+      const requestId=++leaderboardRequest,table=document.getElementById('lb-table');if(!table)return;renderRankingState('loading');
+      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000),wake=setTimeout(()=>{if(requestId===leaderboardRequest){const el=document.getElementById('lb-waking');if(el)el.hidden=false;}},3000);
+      try{const response=await fetch('/api/user/leaderboard',{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error('leaderboard');const data=await response.json();if(requestId!==leaderboardRequest)return;renderLeaderboard(Array.isArray(data.players)?data.players:[]);table.setAttribute('aria-busy','false');}
+      catch(error){if(requestId!==leaderboardRequest)return;renderRankingState('error',error?.name==='AbortError'?(window.OZAMA_I18N?.t('landing.rankingTimeout')||'El servidor tardó demasiado en responder.'):(window.OZAMA_I18N?.t('landing.rankingLoadError')||'No se pudo cargar el ranking.'));}
+      finally{clearTimeout(timeout);clearTimeout(wake);}
+    }
+    document.addEventListener('click',event=>{if(event.target.closest('#lb-retry'))loadLeaderboard();});loadLeaderboard();document.addEventListener('ozama:language-changed',loadLeaderboard);
+    const nav=document.querySelector('.nav'),toggle=document.querySelector('.nav-toggle'),links=document.getElementById('primary-navigation');
+    if(toggle&&links){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Abrir menú':'Cerrar menú');nav?.classList.toggle('menu-open',!open);});links.addEventListener('click',event=>{if(event.target.closest('a')){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');nav?.classList.remove('menu-open');}});document.addEventListener('keydown',event=>{if(event.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav?.classList.remove('menu-open');}});}
+    const sectionLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')],sections=sectionLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    if('IntersectionObserver'in window&&sections.length){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)sectionLinks.forEach(link=>{if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}),{rootMargin:'-25% 0px -60% 0px'});sections.forEach(section=>observer.observe(section));}
     })();
