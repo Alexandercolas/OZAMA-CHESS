@@ -79,38 +79,19 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="shell">
     <nav class="nav" aria-label="Principal">
-      <a class="brand oz-enter" href="/" aria-label="OZAMA CHESS inicio" style="--d:0">
-        <img class="brand-mark" src="/favicon.png?v=6" alt="">
-        <span>
-          <span class="brand-title">OZAMA<br>CHESS</span>
-          <span class="brand-sub" data-i18n="landing.brandSub">Edicion Dominicana</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="oz-enter" href="#caracteristicas" style="--d:0.3" data-i18n="landing.navFeatures">Características</a>
-        <a class="oz-enter" href="/leaderboard.html" style="--d:0.6" data-i18n="landing.navRanking">Ranking</a>
-        <a class="oz-enter" href="#como" style="--d:0.9" data-i18n="landing.navHow">Cómo jugar</a>
-        <a class="oz-enter" href="/damas.html" style="--d:1.05" data-i18n="landing.navDamas">Damas</a>
-        <a href="/login.html" id="nav-profile" hidden>Perfil</a>
-        <a href="/admin.html" id="nav-admin" data-admin-access hidden aria-hidden="true">Administración</a>
-        <a class="nav-cta oz-enter" href="/login.html" id="nav-cta" style="--d:1.2">Jugar ahora</a>
-        <div id="lang-switch"></div>
-      </div>
-    </nav>
+<a class="brand" href="/" aria-label="OZAMA CHESS inicio"><img class="brand-mark" src="/favicon.png?v=6" alt="" width="44" height="44"><span><span class="brand-title">OZAMA<br>CHESS</span><span class="brand-sub" data-i18n="landing.tagline">Ajedrez y Damas online, edición dominicana</span></span></a>
+<button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+<div class="nav-links" id="primary-navigation"><a href="#caracteristicas" data-i18n="landing.navFeatures">Características</a><a href="#ranking" data-i18n="landing.navRanking">Ranking</a><a href="#como" data-i18n="landing.navHow">Cómo empezar</a><a href="/damas.html" data-i18n="landing.navDamas">Damas</a><a href="/login.html" id="nav-profile" hidden>Perfil</a><a href="/admin.html" id="nav-admin" data-admin-access hidden aria-hidden="true">Administración</a><a class="nav-cta" href="/login.html" id="nav-cta">Jugar ahora</a><div id="lang-switch"></div></div></nav>
 
     <main id="contenido">
       <section class="hero">
         <div class="hero-copy">
-          <div class="kicker oz-enter" style="--d:1" data-i18n="landing.kicker">Edicion Dominicana</div>
+          <div class="kicker" data-i18n="landing.tagline">Ajedrez y Damas online, edición dominicana</div>
           <h1>
             <span class="oz-enter" style="--d:2;display:block">OZAMA</span>
             <span class="oz-enter" style="--d:2.35;display:block">CHESS</span>
           </h1>
-          <p class="hero-subtitle oz-enter" style="--d:3" data-i18n="landing.heroSubtitle">Ajedrez y Damas online en tiempo real</p>
-          <p class="hero-text oz-enter" style="--d:4" data-i18n="landing.heroText">
-            Entra a una sala, reta a un rival y juega con reloj, chat, ELO y partidas guardadas.
-            Una plataforma de juegos de tablero con energia dominicana: estrategia pura, duelo rapido y una identidad visual sobria.
-          </p>
+          <p class="hero-subtitle" data-i18n="landing.heroSubtitle">Ajedrez y Damas online, edición dominicana</p><p class="hero-text" data-i18n="landing.heroText">Juega en tiempo real, reta a tus amigos, crea salas privadas y escala el ranking. Tu próxima partida empieza aquí.</p>
 
           <p class="game-select-label oz-enter" style="--d:5" data-i18n="landing.gameSelectLabel">¿Qué quieres jugar?</p>
           <div class="game-select oz-enter" style="--d:5.2">
@@ -125,10 +106,7 @@
               <span class="g-tag" data-i18n="landing.damasTag">Online, bot y modo local -- sin necesidad de cuenta</span>
             </a>
           </div>
-          <div class="register-row hero-actions oz-enter" style="--d:5.4">
-            <a class="btn-primary" href="/login.html?next=bot" id="cta-bot" data-i18n="landing.finalVsBot">VS OZAMA BOT</a>
-            <a class="btn-secondary" href="/login.html" id="cta-register">Crear cuenta</a>
-          </div>
+          <div class="hero-actions hero-actions-main"><a class="btn-primary" href="/login.html" id="hero-play" data-i18n="landing.playNow">Jugar ahora</a><a class="btn-secondary" href="/damas.html" data-i18n="landing.tryDamas">Probar Damas sin cuenta</a></div>
 
           <div class="hero-meta oz-enter" aria-label="Funciones principales" style="--d:6">
             <span data-i18n="landing.metaRealtime">Partidas en tiempo real</span>
@@ -143,10 +121,7 @@
         <div class="section-head">
           <div class="section-label" data-i18n="landing.featuresLabel">Características</div>
           <h2 class="section-title" data-i18n="landing.featuresTitle">Una mesa de guerra para cada partida</h2>
-          <p class="section-copy" data-i18n="landing.featuresCopy">
-            OZAMA CHESS se siente como un cliente de juego: claro para entrar rápido, serio para competir,
-            y suficientemente elegante para que cada partida tenga peso.
-          </p>
+          <p class="section-copy" data-i18n="landing.featuresCopy">Compite en ajedrez y damas, juega con amigos y sigue tu progreso en cada partida.</p>
         </div>
 
         <div class="feature-story">
@@ -166,9 +141,7 @@
             </div>
           </article>
 
-          <div class="story-visual" aria-hidden="true">
-            <img class="story-emblem" src="/assets/brand/ozama-king-seal.jpg" alt="">
-            <div class="visual-caption"><span data-i18n="landing.story1CaptionA">Juego rápido</span><span>10:00</span></div>
+          <div class="story-visual story-board-visual"><div class="match-preview" role="img" aria-label="Tablero de ajedrez con piezas de piedra coralina y hierro forjado, reloj y panel de jugadores"><div class="match-player"><span class="player-medallion">JM</span><span class="match-player-name"><strong>J. Martínez</strong><small>Blancas · 1,642 ELO</small></span><time class="match-clock">09:42</time></div><div class="colonial-board"><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♜</span></span><span class="board-square square-iron"><span class="board-piece iron" aria-hidden="true">♞</span></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♝</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♚</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♞</span></span><span class="board-square square-iron"><span class="board-piece iron" aria-hidden="true">♜</span></span><span class="board-square square-iron"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-iron"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece iron" aria-hidden="true">♟</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"></span><span class="board-square square-stone"></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♙</span></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♖</span></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♘</span></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♗</span></span><span class="board-square square-stone"></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♔</span></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♗</span></span><span class="board-square square-iron"><span class="board-piece stone" aria-hidden="true">♘</span></span><span class="board-square square-stone"><span class="board-piece stone" aria-hidden="true">♖</span></span></div><div class="match-player match-player-bottom"><span class="player-medallion dark-medallion">AC</span><span class="match-player-name"><strong>A. Colás</strong><small>Negras · 1,618 ELO</small></span><time class="match-clock active-clock">09:56</time></div><div class="match-caption"><span>PARTIDA CLÁSICA</span><span>10:00 + 0</span></div></div></div>
           </div>
         </div>
 
@@ -189,9 +162,7 @@
             </div>
           </article>
 
-          <div class="story-visual" aria-hidden="true">
-            <img class="story-emblem knight" src="/assets/brand/ozama-knight-icon.jpg" alt="">
-            <div class="visual-caption"><span data-i18n="landing.story2CaptionA">Tu ELO</span><span data-i18n="landing.story2CaptionB">Salon de honor</span></div>
+          <div class="story-visual progress-visual"><div class="progress-plaque"><span class="plaque-label">OZAMA CHESS</span><strong>1,642</strong><span class="plaque-caption">ELO ACTUAL</span><div class="plaque-trend">↑ 48 PUNTOS ESTE MES</div></div></div>
           </div>
         </div>
 
@@ -230,9 +201,7 @@
           <div class="section-head">
             <div class="section-label" data-i18n="landing.rankingLabel">Ranking</div>
             <h2 class="section-title" data-i18n="landing.rankingTitle">Salon de honor</h2>
-            <p class="section-copy" data-i18n="landing.rankingCopy">
-              Mira quien domina la mesa: ELO, victorias, partidas y racha en una tabla clara.
-            </p>
+            <p class="section-copy" data-i18n="landing.rankingCopy">Consulta el ELO, las victorias y la actividad de los jugadores.</p>
             <div class="hero-actions">
               <a class="btn-secondary" href="/leaderboard.html" id="ranking-register">Ver ranking completo</a>
             </div>
@@ -242,25 +211,13 @@
             <div class="rank-titlebar" aria-hidden="true">
               <span>#</span><span data-i18n="landing.colPlayer">Jugador</span><span>ELO</span><span data-i18n="landing.colWins">Victorias</span><span data-i18n="landing.colGames">Partidas</span><span data-i18n="landing.colStreak">Racha</span>
             </div>
-            <div class="lb-table" id="lb-table">
-              <div class="lb-loading">
-                <div>
-                  <div class="spinner"></div>
-                  <span data-i18n="landing.loadingRanking">Cargando ranking</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <div class="lb-table" id="lb-table" aria-live="polite" aria-busy="true"><div class="lb-skeleton" aria-label="Cargando ranking"><div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div><div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div><div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div><div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div><div class="lb-skeleton-row"><i></i><i></i><i></i><i></i></div></div><p class="lb-waking" id="lb-waking" hidden data-i18n="landing.serverWaking">El servidor está despertando…</p></div></div></div></section>
 
       <section class="section" id="como">
         <div class="section-head">
           <div class="section-label" data-i18n="landing.howLabel">Cómo empezar</div>
           <h2 class="section-title" data-i18n="landing.howTitle">Del portón al tablero</h2>
-          <p class="section-copy" data-i18n="landing.howCopy">
-            El flujo debe ser rápido, pero no plano. Cada paso se presenta como una pieza dentro de una ruta visual.
-          </p>
+          <p class="section-copy" data-i18n="landing.howCopy">Cuatro pasos para entrar y jugar.</p>
         </div>
 
         <div class="timeline">
@@ -298,25 +255,17 @@
         <div class="cta-panel">
           <div class="section-label" data-i18n="landing.finalLabel">La fortaleza te espera</div>
           <h2 data-i18n="landing.finalTitle">Juega tu próxima partida</h2>
-          <p data-i18n="landing.finalText">
-            OZAMA CHESS ya tiene motor completo, salas, perfil, ranking y partidas en tiempo real. Ahora la experiencia visual
-            empieza a sentirse como el juego premium que merece ser.
-          </p>
-          <div class="hero-actions" style="justify-content:center">
-            <a class="btn-primary" href="/login.html" id="final-play" data-i18n="landing.finalEnterLobby">Entrar al lobby</a>
-            <a class="btn-secondary" href="/login.html?next=bot" id="final-bot" data-i18n="landing.finalVsBot">VS OZAMA BOT</a>
-            <a class="btn-secondary" href="/login.html" id="final-login">Iniciar sesión</a>
-          </div>
+          <p data-i18n="landing.finalText">Elige tu juego, encuentra rival y vuelve a la mesa cuando quieras.</p><div class="hero-actions" style="justify-content:center"><a class="btn-primary" href="/login.html" id="final-play" data-i18n="landing.playNow">Jugar ahora</a></div>
         </div>
       </section>
     </main>
 
     <footer>
       <div>
-        <strong>OZAMA CHESS</strong> <span data-i18n="landing.footerBrand">Edicion Dominicana</span>
+        <strong>OZAMA CHESS</strong> <span data-i18n="landing.footerBrand">Ajedrez y Damas online, edición dominicana</span>
         <span class="footer-copyright" data-i18n="landing.footerCopyright">&copy; 2026 OZAMA CHESS. Todos los derechos reservados.</span>
       </div>
-      <div class="footer-links"><a href="/privacy.html" data-i18n="common.privacy">Privacidad</a><a href="/terms.html" data-i18n="common.terms">Terminos</a><a href="/support.html" data-i18n="common.support">Soporte</a><a href="/account-deletion.html" data-i18n="common.deleteAccount">Eliminar cuenta</a></div>
+      <div class="footer-links"><a href="/privacy.html" data-i18n="common.privacy">Privacidad</a><a href="/terms.html" data-i18n="common.terms">Términos</a><a href="/support.html" data-i18n="common.support">Soporte</a><a href="/account-deletion.html" data-i18n="common.deleteAccount">Eliminar cuenta</a></div>
       <div><span class="flag-line" aria-hidden="true"><span></span></span> <span data-i18n="landing.footerFlagLine">Azul, blanco y rojo en clave Ozama</span></div>
     </footer>
   </div>
