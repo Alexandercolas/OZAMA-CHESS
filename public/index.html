@@ -82,7 +82,7 @@
 <a class="brand" href="/" aria-label="OZAMA CHESS inicio"><img class="brand-mark" src="/favicon.png?v=6" alt="" width="44" height="44"><span><span class="brand-title">OZAMA<br>CHESS</span><span class="brand-sub" data-i18n="landing.tagline">Ajedrez y Damas online, edición dominicana</span></span></a>
 <a class="nav-cta nav-cta-persistent" href="/login.html" id="nav-cta">Jugar ahora</a>
 <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
-<div class="nav-links" id="primary-navigation"><a href="#caracteristicas" data-i18n="landing.navFeatures">Características</a><a href="#ranking" data-i18n="landing.navRanking">Ranking</a><a href="#como" data-i18n="landing.navHow">Cómo empezar</a><a href="/damas.html" data-i18n="landing.navDamas">Damas</a><a href="/login.html" id="nav-profile" hidden>Perfil</a><a href="/admin.html" id="nav-admin" data-admin-access hidden aria-hidden="true">Administración</a><div id="lang-switch"></div></div></nav>
+<div class="nav-links" id="primary-navigation"><a href="#caracteristicas" data-i18n="landing.navFeatures">Características</a><a href="#ranking" data-i18n="landing.navRanking">Ranking</a><a href="/damas.html" data-i18n="landing.navDamas">Damas</a><a href="/login.html" id="nav-profile" hidden>Perfil</a><a href="/admin.html" id="nav-admin" data-admin-access hidden aria-hidden="true">Administración</a><div id="lang-switch"></div></div></nav>
 
     <main id="contenido">
       <section class="hero">
@@ -92,11 +92,10 @@
             <span class="oz-enter" style="--d:2;display:block">OZAMA</span>
             <span class="oz-enter" style="--d:2.35;display:block">CHESS</span>
           </h1>
-          <p class="hero-subtitle" data-i18n="landing.heroSubtitle">Ajedrez y Damas online, edición dominicana</p>
           <p class="hero-text" data-i18n="landing.heroText">Juega en tiempo real, reta a tus amigos, crea salas privadas y escala el ranking. Tu próxima partida empieza aquí.</p>
 
           <p class="game-select-label oz-enter" style="--d:5" data-i18n="landing.gameSelectLabel">¿Qué quieres jugar?</p>
-          <div class="game-select oz-enter" style="--d:5.2">
+          <div class="game-select oz-enter" style="--d:5.2" role="group" aria-label="Elige tu juego">
             <a class="game-card" href="/login.html" id="cta-play">
               <span class="g-icon" aria-hidden="true">♟</span>
               <span class="g-name" data-i18n="landing.chess">Ajedrez</span>
@@ -107,16 +106,6 @@
               <span class="g-name" data-i18n="landing.damas">Damas</span>
               <span class="g-tag" data-i18n="landing.damasTag">Online, bot y modo local -- sin necesidad de cuenta</span>
             </a>
-          </div>
-          <div class="hero-actions hero-actions-main">
-            <a class="btn-primary" href="/login.html" id="hero-play" data-i18n="landing.playNow">Jugar ahora</a>
-            <a class="btn-secondary" href="/damas.html" data-i18n="landing.tryDamas">Probar Damas sin cuenta</a>
-          </div>
-
-          <div class="hero-meta oz-enter" aria-label="Funciones principales" style="--d:6">
-            <span data-i18n="landing.metaRealtime">Partidas en tiempo real</span>
-            <span data-i18n="landing.metaRanking">Ranking competitivo</span>
-            <span data-i18n="landing.metaRooms">Salas por código</span>
           </div>
         </div>
 
@@ -259,7 +248,7 @@
           </div>
         </div>
 
-        <div class="feature-cards aria-label="Más funciones">
+        <div class="feature-cards" aria-label="Más funciones">
           <article class="feature-card">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 9h32v22H18L8 39V9Zm4 4v18l5-4h19V13H12Zm8 7h16v3H20v-3Zm0-5h12v3H20v-3Z"/></svg>
             <h4 data-i18n="landing.cardChatTitle">Habla durante el duelo</h4>
@@ -280,12 +269,6 @@
             <h4 data-i18n="landing.cardBotTitle">Practica con Ozama Bot</h4>
             <p data-i18n="landing.cardBotText">Entrena a tu ritmo contra el bot antes de retar jugadores reales.</p>
           </article>
-          <a class="feature-card feature-card-damas" href="/damas.html">
-            <span class="feature-card-badge" data-i18n="landing.cardDamasBadge">Nuevo</span>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 8h32v32H8V8Zm4 4v6h6v-6h-6Zm10 0v6h6v-6h-6Zm10 0v6h6v-6h-6ZM12 22v6h6v-6h-6Zm10 0v6h6v-6h-6Zm10 0v6h6v-6h-6ZM12 32v6h6v-6h-6Zm10 0v6h6v-6h-6Zm10 0v6h6v-6h-6Z"/></svg>
-            <h4 data-i18n="landing.cardDamasTitle">Prueba Ozama Damas</h4>
-            <p data-i18n="landing.cardDamasText">Juega damas online, contra el bot o con otra persona en el mismo dispositivo.</p>
-          </a>
         </div>
       </section>
 
@@ -318,54 +301,7 @@
         </div>
       </section>
 
-      <section class="section" id="como">
-        <div class="section-head">
-          <div class="section-label" data-i18n="landing.howLabel">Cómo empezar</div>
-          <h2 class="section-title" data-i18n="landing.howTitle">Empieza a jugar</h2>
-          <p class="section-copy" data-i18n="landing.howCopy">Cuatro pasos para entrar y jugar.</p>
-        </div>
 
-        <div class="timeline">
-          <article class="timeline-card">
-            <div class="step-badge">1</div>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 6a9 9 0 0 1 5 16c6 2 10 7 10 14v4H9v-4c0-7 4-12 10-14A9 9 0 0 1 24 6Zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 15c-5 0-9 4-10 9h20c-1-5-5-9-10-9Z"/></svg>
-            <h3 data-i18n="landing.step1Title">Crea tu cuenta</h3>
-            <p data-i18n="landing.step1Text">Regístrate y configura tu perfil.</p>
-          </article>
-
-          <article class="timeline-card">
-            <div class="step-badge">2</div>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 13h32v22H8V13Zm5 5v12h22V18H13Zm4 3h6v6h-6v-6Zm10 0h5v2h-5v-2Zm0 4h5v2h-5v-2Z"/></svg>
-            <h3 data-i18n="landing.step2Title">Elige cómo jugar</h3>
-            <p data-i18n="landing.step2Text">Elige rival, bot o sala privada.</p>
-          </article>
-
-          <article class="timeline-card">
-            <div class="step-badge">3</div>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M15 5h18v8l-5 5 6 20H14l6-20-5-5V5Zm5 5v2l5 6-4 14h6l-4-14 5-6v-2h-8ZM10 40h28v4H10v-4Z"/></svg>
-            <h3 data-i18n="landing.step3Title">Juega la partida</h3>
-            <p data-i18n="landing.step3Text">Juega con reloj y reglas completas.</p>
-          </article>
-
-          <article class="timeline-card">
-            <div class="step-badge">4</div>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M12 8h24v8c0 8-4 14-10 16v5h8v5H14v-5h8v-5c-6-2-10-8-10-16V8Zm5 5v3c0 6 3 11 7 12 4-1 7-6 7-12v-3H17Zm-8 1h3v5H9v-5Zm27 0h3v5h-3v-5Z"/></svg>
-            <h3 data-i18n="landing.step4Title">Mejora tu ELO</h3>
-            <p data-i18n="landing.step4Text">Gana partidas y mejora tu ELO.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section final-cta">
-        <div class="cta-panel">
-          <div class="section-label" data-i18n="landing.finalLabel">Tu próxima partida</div>
-          <h2 data-i18n="landing.finalTitle">Juega tu próxima partida</h2>
-          <p data-i18n="landing.finalText">Elige tu juego, encuentra rival y vuelve a la mesa cuando quieras.</p>
-          <div class="hero-actions" style="justify-content:center">
-            <a class="btn-primary" href="/login.html" id="final-play" data-i18n="landing.playNow">Jugar ahora</a>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer>
