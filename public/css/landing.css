@@ -2326,3 +2326,52 @@ body {
     background: #292116;
   }
 }
+
+/* Landing simplificada: prioriza la elección del juego y la entrada. */
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-copy {
+  width: min(100%, 760px);
+}
+
+.hero .game-select {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 590px;
+  gap: 12px;
+}
+
+.hero .game-card {
+  min-width: 0;
+  min-height: 142px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 22px;
+  text-align: left;
+  background:
+    linear-gradient(145deg, rgba(200, 152, 60, .12), rgba(8, 7, 5, .68));
+}
+
+.hero .game-card .g-tag {
+  max-width: 32ch;
+  text-align: left;
+}
+
+.hero .game-card:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .hero .game-select {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .hero .game-card {
+    min-height: 108px;
+    padding: 18px;
+  }
+}
+
