@@ -240,3 +240,105 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+
+
+/* ============================================================
+   COMMUNITY / ACTIVITY GROUP — compact rhythm and clear hierarchy
+   ============================================================ */
+.community-activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+  min-width: 0;
+}
+.community-activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 3px 2px 1px;
+  color: rgba(200,152,60,.82);
+  font: 700 10px var(--fm);
+  letter-spacing: 2.2px;
+}
+.community-activity-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200,152,60,.24), transparent);
+}
+.community-activity .event-banner,
+.community-activity .tournament-banner {
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.community-activity .challenge-section {
+  grid-template-columns: minmax(190px, .72fr) minmax(0, 1.28fr);
+  grid-template-areas: "icon form" "info form" "status status";
+  gap: 5px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 17px;
+}
+.community-activity .challenge-icon { grid-area: icon; }
+.community-activity .challenge-info { grid-area: info; min-width: 0; }
+.community-activity .challenge-title { font-size: 13px; }
+.community-activity .challenge-desc { font-size: 11px; line-height: 1.45; }
+.community-activity .challenge-form {
+  grid-area: form;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  min-width: 0;
+}
+.community-activity .challenge-input { width: 100%; min-width: 0; }
+.community-activity .challenge-btn { min-width: 104px; }
+.community-activity .challenge-status { grid-area: status; min-width: 0; }
+.community-activity .players-section {
+  min-width: 0;
+  padding: 14px 17px;
+}
+.community-activity .players-section-title { margin-bottom: 9px; }
+.community-activity .players-list { max-height: 160px; }
+
+@media (min-width: 1200px) {
+  .lobby-content { max-width: 1180px; }
+  .main { padding-left: clamp(34px, 4vw, 64px); padding-right: clamp(34px, 4vw, 64px); }
+  .cards-row { gap: 16px; margin-bottom: 15px; }
+  .card { min-height: 164px; padding: 15px 16px 13px; }
+  .friends-module { padding: 15px 18px; margin-bottom: 15px; }
+  .community-activity { gap: 10px; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .community-activity { gap: 11px; }
+  .community-activity .challenge-section {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "info" "form" "status";
+    gap: 9px;
+    padding: 15px;
+  }
+  .community-activity .challenge-icon { display: none; }
+  .community-activity .challenge-info { text-align: left; }
+}
+
+@media (max-width: 600px) {
+  .community-activity { gap: 10px; margin-top: 2px; }
+  .community-activity-heading { gap: 10px; font-size: 9px; letter-spacing: 1.7px; }
+  .community-activity .event-banner,
+  .community-activity .tournament-banner { min-height: 52px; padding: 10px 12px; }
+  .community-activity .challenge-section {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "info" "form" "status";
+    gap: 10px;
+    padding: 14px;
+  }
+  .community-activity .challenge-icon { display: none; }
+  .community-activity .challenge-info { text-align: left; }
+  .community-activity .challenge-form { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .community-activity .challenge-btn { width: 100%; min-height: 46px; }
+  .community-activity .players-section { padding: 13px 14px; }
+}
